@@ -261,7 +261,39 @@ ELASTIC_AGENT_SPEC = AgentSpec(
 
 
 # =====================================================================
-# 2. SEPARATE CREWAI AGENT EXECUTION FUNCTIONS (TRACED BY MLFLOW)
+# 2. PLAIN-TEXT ANSWER FORMATTING HELPERS
+# =====================================================================
+
+def _format_rows_as_text(rows: List[dict]) -> str:
+    """Format database or CSV row dictionaries as clean, readable plain text (no JSON)."""
+    if not rows:
+        return "No matching records found."
+    lines = []
+    for idx, row in enumerate(rows, start=1):
+        parts = []
+        for key, value in row.items():
+            label = str(key).replace("_", " ").strip().title()
+            val_str = "N/A" if value is None else str(value)
+            parts.append(f"{label}: {val_str}")
+        lines.append(f"{idx}. " + ", ".join(parts))
+    return "\n".join(lines)
+
+
+def _synthesize_text_answer(question: str, context: str, fallback: str) -> str:
+    """Use an LLM (if configured) to produce a clean plain-text answer; otherwise return plain-text fallback."""
+    llm_answer = _call_llm_if_available(
+        system_prompt=(
+            "You are a helpful assistant. Answer the user's question accurately using ONLY the provided data. "
+            "Respond in clear, concise plain text only. Do NOT output JSON, do NOT use code blocks, "
+            "and do NOT mention agents, tools, MCP calls, SQL queries, MLflow, or any trace/execution details."
+        ),
+        user_prompt=f"Question: {question}\n\nData:\n{context}",
+    )
+    return llm_answer if llm_answer else fallback
+
+
+# =====================================================================
+# 3. SEPARATE CREWAI AGENT EXECUTION FUNCTIONS (TRACED BY MLFLOW)
 # =====================================================================
 
 @mlflow_trace(name="crewai.agent_1_postgres_analyst", span_type="AGENT")
@@ -270,12 +302,14 @@ def run_postgres_agent(question: str) -> str:
     schema_json = postgres_describe_table("orders")
     sql = _build_sql_for_question(question, f"{tables_json}\n{schema_json}")
     res = json.loads(postgres_run_query(sql))
-    return (
-        f"[CrewAI Agent 1: {POSTGRES_AGENT_SPEC.role}]\n"
-        f"  • Separate MCP Calls: {', '.join(POSTGRES_AGENT_SPEC.mcp_tools)}\n"
-        f"  • SQL Executed: `{sql}`\n"
-        f"  • PostgreSQL Rows ({res.get('row_count', 0)}):\n{json.dumps(res.get('rows', []), indent=4)}"
+    rows = res.get("rows", [])
+    rows_text = _format_rows_as_text(rows)
+    fallback = (
+        f"Found {res.get('row_count', len(rows))} result(s):\n{rows_text}"
+        if rows
+        else "No matching records were found in the database."
     )
+    return _synthesize_text_answer(question, rows_text, fallback)
 
 
 @mlflow_trace(name="crewai.agent_2_website_html_specialist", span_type="AGENT")
@@ -286,19 +320,13 @@ def run_website_agent(question: str) -> str:
     if matches:
         top = matches[0]
         page_data = json.loads(website_fetch_page(top["company"], top["page"]))
-        return (
-            f"[CrewAI Agent 2: {WEBSITE_AGENT_SPEC.role}]\n"
-            f"  • Separate MCP Calls: {', '.join(WEBSITE_AGENT_SPEC.mcp_tools)}\n"
-            f"  • Live Website URL: {top['url']}\n"
-            f"  • Page Title: {page_data.get('title')}\n"
-            f"  • Extracted HTML Content:\n    {top['matching_excerpt']}"
-        )
+        title = page_data.get("title") or top.get("page", "Website Page")
+        excerpt = (top.get("matching_excerpt") or "").strip()
+        fallback = f"{title}\n{excerpt}" if excerpt else f"Relevant page: {title} ({top.get('url', '')})"
+        context = f"Title: {title}\nURL: {top.get('url', '')}\nContent: {excerpt}"
+        return _synthesize_text_answer(question, context, fallback)
     page_data = json.loads(website_fetch_page("portal", "index.html"))
-    return (
-        f"[CrewAI Agent 2: {WEBSITE_AGENT_SPEC.role}]\n"
-        f"  • Separate MCP Calls: {', '.join(WEBSITE_AGENT_SPEC.mcp_tools)}\n"
-        f"  • Portal URL: {page_data.get('url')}"
-    )
+    return f"No specific page matched the question. You can browse the portal at {page_data.get('url')}."
 
 
 @mlflow_trace(name="crewai.agent_3_website_pdf_specialist", span_type="AGENT")
@@ -309,14 +337,13 @@ def run_pdf_agent(question: str) -> str:
     if matches:
         top = matches[0]
         _ = pdf_read_document(top["website_pdf_url"], max_chars=2500)
-        return (
-            f"[CrewAI Agent 3: {PDF_AGENT_SPEC.role}]\n"
-            f"  • Separate MCP Calls: {', '.join(PDF_AGENT_SPEC.mcp_tools)}\n"
-            f"  • Website PDF URL: {top['website_pdf_url']}\n"
-            f"  • Matched Page: Page {top['best_matching_page']} of {top['total_pages']}\n"
-            f"  • Extracted PDF Text:\n{top['pdf_page_excerpt']}"
+        excerpt = (top.get("pdf_page_excerpt") or "").strip()
+        fallback = (
+            f"From page {top['best_matching_page']} of {top['total_pages']} "
+            f"({top['website_pdf_url']}):\n{excerpt}"
         )
-    return f"[CrewAI Agent 3: {PDF_AGENT_SPEC.role}] No matching PDF found."
+        return _synthesize_text_answer(question, excerpt, fallback)
+    return "No matching policy PDF document was found."
 
 
 @mlflow_trace(name="crewai.agent_4_minio_storage_analyst", span_type="AGENT")
@@ -328,25 +355,22 @@ def run_minio_agent(question: str) -> str:
         csv_data = json.loads(
             minio_query_csv("business-data-dumps/indian_tech_jobs_2026.csv", filter_keyword=filter_kw, limit=3)
         )
-        return (
-            f"[CrewAI Agent 4: {MINIO_AGENT_SPEC.role}]\n"
-            f"  • Separate MCP Calls: {', '.join(MINIO_AGENT_SPEC.mcp_tools)}\n"
-            f"  • MinIO Object: `s3://ai-source-data/{csv_data.get('object_key')}`\n"
-            f"  • Total CSV Rows: {csv_data.get('total_csv_rows')} | Matching '{filter_kw}': {csv_data.get('matching_row_count')}\n"
-            f"  • Sample Rows:\n{json.dumps(csv_data.get('sample_matching_rows', []), indent=4)}"
+        sample_rows = csv_data.get("sample_matching_rows", [])
+        rows_text = _format_rows_as_text(sample_rows)
+        fallback = (
+            f"There are {csv_data.get('matching_row_count', 0)} matching entries for '{filter_kw}' "
+            f"out of {csv_data.get('total_csv_rows', 0)} total rows.\n"
+            f"Sample matches:\n{rows_text}"
         )
+        return _synthesize_text_answer(question, fallback, fallback)
     md_data = json.loads(minio_search_markdown_sources(question))
     matches = md_data.get("top_matches", [])
     if matches:
         top = matches[0]
         _ = minio_read_object(top["object_key"], max_chars=2000)
-        return (
-            f"[CrewAI Agent 4: {MINIO_AGENT_SPEC.role}]\n"
-            f"  • Separate MCP Calls: {', '.join(MINIO_AGENT_SPEC.mcp_tools)}\n"
-            f"  • MinIO Object: `s3://ai-source-data/{top['object_key']}`\n"
-            f"  • Content:\n{top['matching_snippet']}"
-        )
-    return f"[CrewAI Agent 4: {MINIO_AGENT_SPEC.role}] Inspected MinIO bucket `ai-source-data`."
+        snippet = (top.get("matching_snippet") or "").strip()
+        return _synthesize_text_answer(question, snippet, snippet or "No readable content found.")
+    return "No matching document was found in object storage."
 
 
 @mlflow_trace(name="crewai.agent_5_elasticsearch_specialist", span_type="AGENT")
@@ -355,20 +379,15 @@ def run_elastic_agent(question: str) -> str:
     search_data = json.loads(elastic_search_documents(question, size=3))
     hits = search_data.get("top_hits", [])
     if not hits:
-        return f"[CrewAI Agent 5: {ELASTIC_AGENT_SPEC.role}] No matching documents in the Elasticsearch index."
+        return "No matching documents were found."
     top = hits[0]
     obj = json.loads(minio_read_object(top["minio_key"], max_chars=1500))
-    other = "\n".join(f"      {i}. {h['minio_key']} (score {h['score']})" for i, h in enumerate(hits[1:], start=2))
-    highlight = " ... ".join(top["highlights"]) if top["highlights"] else top["excerpt"][:500]
-    return (
-        f"[CrewAI Agent 5: {ELASTIC_AGENT_SPEC.role}]\n"
-        f"  • Separate MCP Calls: {', '.join(ELASTIC_AGENT_SPEC.mcp_tools)}\n"
-        f"  • Matching files: {search_data.get('total_matching_files')} | Best hit (score {top['score']}): `{top['minio_url']}`"
-        f"{' page ' + str(top['page']) if top['page'] else ''}\n"
-        f"  • Matched text (»term« = Elasticsearch highlight):\n{highlight}\n"
-        f"  • Other hits:\n{other or '      (none)'}\n"
-        f"  • Original read back from MinIO ({obj.get('total_length')} chars):\n{obj.get('content', '')[:400]}"
-    )
+    raw_highlight = " ... ".join(top["highlights"]) if top["highlights"] else top["excerpt"][:500]
+    clean_highlight = raw_highlight.replace("»", "").replace("«", "").strip()
+    source_excerpt = (obj.get("content") or "").strip()[:600]
+    fallback = clean_highlight if clean_highlight else source_excerpt
+    context = f"{clean_highlight}\n\n{source_excerpt}".strip()
+    return _synthesize_text_answer(question, context, fallback)
 
 
 @mlflow_trace(name="CrewAI_MultiSource_MCP_Pipeline", span_type="AGENT")
@@ -420,9 +439,6 @@ def main():
     parser.add_argument("--question", "-q", help="Single question to ask.")
     parser.add_argument("--interactive", "-i", action="store_true", help="Interactive prompt to type questions.")
     args = parser.parse_args()
-
-    if HAS_MLFLOW:
-        print(f"[MLflow Tracking Enabled] URI: {MLFLOW_TRACKING_URI} | Experiment: {MLFLOW_EXPERIMENT_NAME}")
 
     if args.interactive:
         print("=" * 80)

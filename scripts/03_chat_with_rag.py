@@ -13,26 +13,25 @@ Usage:
 
 import argparse
 import atexit
+import io
 import os
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 # CrewAI's console logging writes emoji; Windows' default console codepage
 # can't encode them, which otherwise spams "charmap codec" errors.
-sys.stdout.reconfigure(encoding="utf-8")
-sys.stderr.reconfigure(encoding="utf-8")
+if isinstance(sys.stdout, io.TextIOWrapper):
+    sys.stdout.reconfigure(encoding="utf-8")
+if isinstance(sys.stderr, io.TextIOWrapper):
+    sys.stderr.reconfigure(encoding="utf-8")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from common import config, ollama_client  # noqa: E402  (must run before crewai import - sets telemetry env vars)
 
 os.environ.pop("OTEL_SDK_DISABLED", None)
-import mlflow  # noqa: E402
-
-mlflow.set_tracking_uri("http://localhost:5000/")
-mlflow.set_experiment("crewai-masterclass")
-mlflow.crewai.autolog()
-atexit.register(mlflow.flush_trace_async_logging)
 
 from crewai import LLM, Agent, Crew, Process, Task  # noqa: E402
 from crewai.tools import BaseTool  # noqa: E402
@@ -40,6 +39,31 @@ from pydantic import BaseModel, Field  # noqa: E402
 from qdrant_client import QdrantClient  # noqa: E402
 
 TOP_K = 5
+MLFLOW_TRACKING_URI = "http://localhost:5000/"
+MLFLOW_EXPERIMENT_NAME = "crewai-masterclass"
+
+
+def configure_mlflow() -> None:
+    """Enable MLflow CrewAI tracing when the local MLflow server is reachable."""
+    try:
+        with urllib.request.urlopen(MLFLOW_TRACKING_URI, timeout=1.5):
+            pass
+    except (urllib.error.URLError, OSError):
+        print(
+            f"[MLflow] Server not reachable at {MLFLOW_TRACKING_URI}; continuing without tracing.",
+            file=sys.stderr,
+        )
+        return
+
+    try:
+        import mlflow
+
+        mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
+        mlflow.set_experiment(MLFLOW_EXPERIMENT_NAME)
+        mlflow.crewai.autolog()
+        atexit.register(mlflow.flush_trace_async_logging)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[MLflow] Tracing disabled ({type(exc).__name__}: {exc})", file=sys.stderr)
 
 
 class ProductSearchInput(BaseModel):
@@ -63,9 +87,14 @@ class ProductCatalogSearchTool(BaseTool):
             query=query_vector,
             limit=TOP_K,
         ).points
-        if not hits:
+        lines = [
+            f"- {hit.payload['text']}"
+            for hit in hits
+            if hit.payload and "text" in hit.payload
+        ]
+        if not lines:
             return "No matching products found in the catalog."
-        return "\n".join(f"- {hit.payload['text']}" for hit in hits)
+        return "\n".join(lines)
 
 
 def build_crew(question: str) -> Crew:
@@ -101,6 +130,8 @@ def main():
     parser = argparse.ArgumentParser(description="Chat with the product catalog RAG index via local Ollama + CrewAI.")
     parser.add_argument("--question", required=True, help="Question to ask the assistant.")
     args = parser.parse_args()
+
+    configure_mlflow()
 
     crew = build_crew(args.question)
     result = crew.kickoff()
