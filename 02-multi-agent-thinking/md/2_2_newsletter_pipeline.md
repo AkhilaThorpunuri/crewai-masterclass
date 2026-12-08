@@ -76,7 +76,7 @@ Here are three quick ways to write cleaner, more Pythonic code. ...
 ===== SAVED: ...\02-multi-agent-thinking\code\output\newsletter_python_tips.md =====
 ```
 
-Notice the Editor **dropped the `#`** from the title, even though the format said to keep it. Agents don't always follow instructions. [6.2 Guardrails](../../06-reliable-outputs/md/6_2_guardrails.md) and [8.3 Crews inside Flows](../../08-flows/md/8_3_crews_inside_flows.md) show how to catch and fix this automatically.
+Notice the Editor **dropped the `#`** from the title, even though the format said to keep it. Agents don't always follow instructions. [6.2 Guardrails](../../07-reliable-outputs/md/6_2_guardrails.md) and [8.3 Crews inside Flows](../../09-flows/md/8_3_crews_inside_flows.md) show how to catch and fix this automatically.
 
 ## Key takeaways
 

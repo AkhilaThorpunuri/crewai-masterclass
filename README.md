@@ -30,7 +30,7 @@ crew-ai-masterclass/
 │   ├── md/
 │   └── code/
 ├── ...
-└── 09-simple-patterns/
+└── 10-simple-patterns/
     ├── md/
     └── code/
 ```
@@ -74,66 +74,73 @@ flowchart LR
 | 2.3 | [Design Question: Agent Overkill](02-multi-agent-thinking/md/2_3_agent_overkill.md) | [2_3_agent_overkill.py](02-multi-agent-thinking/code/2_3_agent_overkill.py) | When plain code or one LLM call beats a crew |
 | 2.4 | [CrewAI vs Chatbots](02-multi-agent-thinking/md/2_4_crewai_vs_chatbots.md) | [2_4_crewai_vs_chatbots.py](02-multi-agent-thinking/code/2_4_crewai_vs_chatbots.py) | Conversations vs jobs |
 
-### Module 3: CrewAI Basics
+### Module 3: Comparing Models
 
 | # | Topic | Code | You'll learn |
 |---|---|---|---|
-| 3.1 | [CrewAI: What Is It?](03-crewai-basics/md/3_1_what_is_crewai.md) | [3_1_what_is_crewai.py](03-crewai-basics/code/3_1_what_is_crewai.py) | The smallest CrewAI program, line by line; CrewAI vs other frameworks |
-| 3.2 | [CrewAI Philosophy](03-crewai-basics/md/3_2_crewai_philosophy.md) | [3_2_crewai_philosophy.py](03-crewai-basics/code/3_2_crewai_philosophy.py) | Model your team like a real company: vague vs sharp agents |
-| 3.3 | [CrewAI Components](03-crewai-basics/md/3_3_crewai_components.md) | [3_3_crewai_components.py](03-crewai-basics/code/3_3_crewai_components.py) | Every component in one program, and the CrewOutput object |
-| 3.4 | [CrewAI Process Types](03-crewai-basics/md/3_4_process_types.md) | [3_4_process_types.py](03-crewai-basics/code/3_4_process_types.py) | Sequential vs hierarchical, side by side |
+| 3.1 | [Ollama vs. Claude](03-comparing-models/md/3_1_ollama_vs_claude.md) | [3_1_ollama_vs_claude.py](03-comparing-models/code/3_1_ollama_vs_claude.py) | Run the same crew on Ollama & Claude; compare quality, instructions, and tool reliability |
+| 3.2 | [Cost vs. Quality vs. Privacy](03-comparing-models/md/3_2_cost_quality_privacy.md) | [3_1_ollama_vs_claude.py](03-comparing-models/code/3_1_ollama_vs_claude.py) | Trade-offs between local Ollama and Claude API; when to use which model |
 
-### Module 4: Running Crews
+### Module 4: CrewAI Basics
 
 | # | Topic | Code | You'll learn |
 |---|---|---|---|
-| 4.1 | [Types of Kickoff](04-running-crews/md/4_1_kickoff_types.md) | [4_1_kickoff_types.py](04-running-crews/code/4_1_kickoff_types.py) | `kickoff`, `kickoff_for_each`, `kickoff_async`, `kickoff_for_each_async`, and when to use each |
-| 4.2 | [Agents in Sequence](04-running-crews/md/4_2_agents_in_sequence.md) | [4_2_agents_in_sequence.py](04-running-crews/code/4_2_agents_in_sequence.py) | One full run step by step, with a live timeline |
-| 4.3 | [Agents in Parallel](04-running-crews/md/4_3_agents_in_parallel.md) | [4_3_agents_in_parallel.py](04-running-crews/code/4_3_agents_in_parallel.py) | `async_execution=True` and joining results with `context` |
-| 4.4 | [Async Crews](04-running-crews/md/4_4_async_crews.md) | [4_4_async_crews.py](04-running-crews/code/4_4_async_crews.py) | Whole crews at once with `asyncio.gather` |
+| 4.1 | [CrewAI: What Is It?](04-crewai-basics/md/3_1_what_is_crewai.md) | [3_1_what_is_crewai.py](04-crewai-basics/code/3_1_what_is_crewai.py) | The smallest CrewAI program, line by line; CrewAI vs other frameworks |
+| 4.2 | [CrewAI Philosophy](04-crewai-basics/md/3_2_crewai_philosophy.md) | [3_2_crewai_philosophy.py](04-crewai-basics/code/3_2_crewai_philosophy.py) | Model your team like a real company: vague vs sharp agents |
+| 4.3 | [CrewAI Components](04-crewai-basics/md/3_3_crewai_components.md) | [3_3_crewai_components.py](04-crewai-basics/code/3_3_crewai_components.py) | Every component in one program, and the CrewOutput object |
+| 4.4 | [CrewAI Process Types](04-crewai-basics/md/3_4_process_types.md) | [3_4_process_types.py](04-crewai-basics/code/3_4_process_types.py) | Sequential vs hierarchical, side by side |
 
-### Module 5: Tools
-
-| # | Topic | Code | You'll learn |
-|---|---|---|---|
-| 5.1 | [Types of Tools](05-tools/md/5_1_types_of_tools.md) | [5_1_types_of_tools.py](05-tools/code/5_1_types_of_tools.py) | Out-of-the-box, third-party and custom; agent-level vs task-level |
-| 5.2 | [Out-of-the-box Tools](05-tools/md/5_2_out_of_the_box_tools.md) | [5_2_out_of_the_box_tools.py](05-tools/code/5_2_out_of_the_box_tools.py) | The `crewai-tools` package: files, web, search |
-| 5.3 | [Third-party Tools](05-tools/md/5_3_third_party_tools.md) | [5_3_third_party_tools.py](05-tools/code/5_3_third_party_tools.py) | LangChain tools and MCP servers |
-| 5.4 | [Building Custom Tools](05-tools/md/5_4_custom_tools.md) | [5_4_custom_tools.py](05-tools/code/5_4_custom_tools.py) | `@tool`, `BaseTool` + schema, errors, caching |
-
-### Module 6: Reliable Outputs
+### Module 5: Running Crews
 
 | # | Topic | Code | You'll learn |
 |---|---|---|---|
-| 6.1 | [Structured Outputs with Pydantic](06-reliable-outputs/md/6_1_structured_outputs.md) | [6_1_structured_outputs.py](06-reliable-outputs/code/6_1_structured_outputs.py) | Turn AI text into typed Python objects |
-| 6.2 | [Guardrails](06-reliable-outputs/md/6_2_guardrails.md) | [6_2_guardrails.py](06-reliable-outputs/code/6_2_guardrails.py) | Check outputs with code and make the agent retry |
+| 5.1 | [Types of Kickoff](05-running-crews/md/4_1_kickoff_types.md) | [4_1_kickoff_types.py](05-running-crews/code/4_1_kickoff_types.py) | `kickoff`, `kickoff_for_each`, `kickoff_async`, `kickoff_for_each_async`, and when to use each |
+| 5.2 | [Agents in Sequence](05-running-crews/md/4_2_agents_in_sequence.md) | [4_2_agents_in_sequence.py](05-running-crews/code/4_2_agents_in_sequence.py) | One full run step by step, with a live timeline |
+| 5.3 | [Agents in Parallel](05-running-crews/md/4_3_agents_in_parallel.md) | [4_3_agents_in_parallel.py](05-running-crews/code/4_3_agents_in_parallel.py) | `async_execution=True` and joining results with `context` |
+| 5.4 | [Async Crews](05-running-crews/md/4_4_async_crews.md) | [4_4_async_crews.py](05-running-crews/code/4_4_async_crews.py) | Whole crews at once with `asyncio.gather` |
 
-### Module 7: Advanced Crews
-
-| # | Topic | Code | You'll learn |
-|---|---|---|---|
-| 7.1 | [Hierarchical Process](07-advanced-crews/md/7_1_hierarchical_process.md) | [7_1_hierarchical_process.py](07-advanced-crews/code/7_1_hierarchical_process.py) | A custom manager that delegates, with a delegation log |
-| 7.2 | [Memory in CrewAI](07-advanced-crews/md/7_2_memory.md) | [7_2_memory.py](07-advanced-crews/code/7_2_memory.py) | Remember and recall by meaning; crews that remember you |
-
-### Module 8: Flows
+### Module 6: Tools
 
 | # | Topic | Code | You'll learn |
 |---|---|---|---|
-| 8.1 | [Flows in CrewAI](08-flows/md/8_1_flows_intro.md) | [8_1_flows_intro.py](08-flows/code/8_1_flows_intro.py) | `@start` / `@listen`; Crew vs Flow |
-| 8.2 | [Routing & State](08-flows/md/8_2_routing_and_state.md) | [8_2_routing_and_state.py](08-flows/code/8_2_routing_and_state.py) | `@router`, typed state, `or_` |
-| 8.3 | [Crews inside Flows](08-flows/md/8_3_crews_inside_flows.md) | [8_3_crews_inside_flows.py](08-flows/code/8_3_crews_inside_flows.py) | Crews as steps + a quality gate that loops |
+| 6.1 | [Types of Tools](06-tools/md/5_1_types_of_tools.md) | [5_1_types_of_tools.py](06-tools/code/5_1_types_of_tools.py) | Out-of-the-box, third-party and custom; agent-level vs task-level |
+| 6.2 | [Out-of-the-box Tools](06-tools/md/5_2_out_of_the_box_tools.md) | [5_2_out_of_the_box_tools.py](06-tools/code/5_2_out_of_the_box_tools.py) | The `crewai-tools` package: files, web, search |
+| 6.3 | [Third-party Tools](06-tools/md/5_3_third_party_tools.md) | [5_3_third_party_tools.py](06-tools/code/5_3_third_party_tools.py) | LangChain tools and MCP servers |
+| 6.4 | [Building Custom Tools](06-tools/md/5_4_custom_tools.md) | [5_4_custom_tools.py](06-tools/code/5_4_custom_tools.py) | `@tool`, `BaseTool` + schema, errors, caching |
 
-### Module 9: Simple Patterns (problems & solutions)
+### Module 7: Reliable Outputs
+
+| # | Topic | Code | You'll learn |
+|---|---|---|---|
+| 7.1 | [Structured Outputs with Pydantic](07-reliable-outputs/md/6_1_structured_outputs.md) | [6_1_structured_outputs.py](07-reliable-outputs/code/6_1_structured_outputs.py) | Turn AI text into typed Python objects |
+| 7.2 | [Guardrails](07-reliable-outputs/md/6_2_guardrails.md) | [6_2_guardrails.py](07-reliable-outputs/code/6_2_guardrails.py) | Check outputs with code and make the agent retry |
+
+### Module 8: Advanced Crews
+
+| # | Topic | Code | You'll learn |
+|---|---|---|---|
+| 8.1 | [Hierarchical Process](08-advanced-crews/md/7_1_hierarchical_process.md) | [7_1_hierarchical_process.py](08-advanced-crews/code/7_1_hierarchical_process.py) | A custom manager that delegates, with a delegation log |
+| 8.2 | [Memory in CrewAI](08-advanced-crews/md/7_2_memory.md) | [7_2_memory.py](08-advanced-crews/code/7_2_memory.py) | Remember and recall by meaning; crews that remember you |
+
+### Module 9: Flows
+
+| # | Topic | Code | You'll learn |
+|---|---|---|---|
+| 9.1 | [Flows in CrewAI](09-flows/md/8_1_flows_intro.md) | [8_1_flows_intro.py](09-flows/code/8_1_flows_intro.py) | `@start` / `@listen`; Crew vs Flow |
+| 9.2 | [Routing & State](09-flows/md/8_2_routing_and_state.md) | [8_2_routing_and_state.py](09-flows/code/8_2_routing_and_state.py) | `@router`, typed state, `or_` |
+| 9.3 | [Crews inside Flows](09-flows/md/8_3_crews_inside_flows.md) | [8_3_crews_inside_flows.py](09-flows/code/8_3_crews_inside_flows.py) | Crews as steps + a quality gate that loops |
+
+### Module 10: Simple Patterns (problems & solutions)
 
 Small, everyday problems, each solved with one pattern. Short scripts, no extras.
 
 | # | Pattern | Code | The problem it solves |
 |---|---|---|---|
-| 9.1 | [Single Agent](09-simple-patterns/md/9_1_single_agent.md) | [9_1_single_agent.py](09-simple-patterns/code/9_1_single_agent.py) | Reply politely to an angry customer review |
-| 9.2 | [Multi Agent (a relay)](09-simple-patterns/md/9_2_multi_agent.md) | [9_2_multi_agent.py](09-simple-patterns/code/9_2_multi_agent.py) | Turn messy meeting notes into a clean team email |
-| 9.3 | [Parallel Agents](09-simple-patterns/md/9_3_parallel_agents.md) | [9_3_parallel_agents.py](09-simple-patterns/code/9_3_parallel_agents.py) | Get 3 expert opinions at once, then a go / no-go |
-| 9.4 | [Human in the Loop (HITL)](09-simple-patterns/md/9_4_human_in_the_loop.md) | [9_4_human_in_the_loop.py](09-simple-patterns/code/9_4_human_in_the_loop.py) | Don't send a customer email until a person approves it |
-| 9.5 | [Guardrails](09-simple-patterns/md/9_5_guardrails.md) | [9_5_guardrails.py](09-simple-patterns/code/9_5_guardrails.py) | Make sure a product description is short and shows the price |
+| 9.1 | [Single Agent](10-simple-patterns/md/9_1_single_agent.md) | [9_1_single_agent.py](10-simple-patterns/code/9_1_single_agent.py) | Reply politely to an angry customer review |
+| 9.2 | [Multi Agent (a relay)](10-simple-patterns/md/9_2_multi_agent.md) | [9_2_multi_agent.py](10-simple-patterns/code/9_2_multi_agent.py) | Turn messy meeting notes into a clean team email |
+| 9.3 | [Parallel Agents](10-simple-patterns/md/9_3_parallel_agents.md) | [9_3_parallel_agents.py](10-simple-patterns/code/9_3_parallel_agents.py) | Get 3 expert opinions at once, then a go / no-go |
+| 9.4 | [Human in the Loop (HITL)](10-simple-patterns/md/9_4_human_in_the_loop.md) | [9_4_human_in_the_loop.py](10-simple-patterns/code/9_4_human_in_the_loop.py) | Don't send a customer email until a person approves it |
+| 9.5 | [Guardrails](10-simple-patterns/md/9_5_guardrails.md) | [9_5_guardrails.py](10-simple-patterns/code/9_5_guardrails.py) | Make sure a product description is short and shows the price |
 
 ```mermaid
 flowchart LR
@@ -170,7 +177,7 @@ Full details: [0.1 Setup & LLM Keys](00-getting-started/md/0_1_setup_and_keys.md
 
 ## MLflow Tracing (Observability)
 
-All **30 high- and medium-priority scripts** in this repo include their own self-contained **MLflow Tracing** block (`mlflow.crewai.autolog()`), pre-configured to log to:
+All **29 high- and medium-priority scripts** in this repo include their own self-contained **MLflow Tracing** block (`mlflow.crewai.autolog()`), pre-configured to log to:
 
 - **Tracking URI:** `http://localhost:5000/`
 - **Experiment:** `crewai-masterclass`
@@ -193,39 +200,39 @@ Run any of the instrumented scripts as usual—no extra flags required. Great on
 
 ```powershell
 # Flow + routing loop + nested Crews
-.venv\Scripts\python 08-flows\code\8_3_crews_inside_flows.py "Python tips"
+.venv\Scripts\python 09-flows\code\8_3_crews_inside_flows.py "Python tips"
 
 # Hierarchical manager delegating to 3 specialists
-.venv\Scripts\python 07-advanced-crews\code\7_1_hierarchical_process.py
+.venv\Scripts\python 08-advanced-crews\code\7_1_hierarchical_process.py
 
 # Parallel tasks overlapping on a Gantt timeline
-.venv\Scripts\python 04-running-crews\code\4_3_agents_in_parallel.py "electric cars"
+.venv\Scripts\python 05-running-crews\code\4_3_agents_in_parallel.py "electric cars"
 
 # Guardrail failures + automatic retry with feedback
-.venv\Scripts\python 06-reliable-outputs\code\6_2_guardrails.py
+.venv\Scripts\python 07-reliable-outputs\code\6_2_guardrails.py
 
 # Memory remember/recall across two Crew runs
-.venv\Scripts\python 07-advanced-crews\code\7_2_memory.py
+.venv\Scripts\python 08-advanced-crews\code\7_2_memory.py
 
 # RAG tool-calling agent (local Ollama + Qdrant)
-.venv\Scripts\python 10-rag-with-crewai\code\03_chat_with_rag.py --question "What laptops do you have in stock?"
+.venv\Scripts\python 11-rag-with-crewai\code\03_chat_with_rag.py --question "What laptops do you have in stock?"
 ```
 
 <details>
-<summary><strong>Full list of all 30 traced scripts (High &amp; Medium priority)</strong></summary>
+<summary><strong>Full list of all 29 traced scripts (High &amp; Medium priority)</strong></summary>
 
 **High priority (14 scripts — Flows, delegation, memory, guardrails, parallelism, RAG):**
-- `08-flows/code/8_2_routing_and_state.py`, `08-flows/code/8_3_crews_inside_flows.py`, `11-basic-examples/code/10_flow.py`
-- `03-crewai-basics/code/3_4_process_types.py`, `07-advanced-crews/code/7_1_hierarchical_process.py`, `11-basic-examples/code/07_hierarchical.py`
-- `07-advanced-crews/code/7_2_memory.py`
-- `06-reliable-outputs/code/6_2_guardrails.py`, `09-simple-patterns/code/9_5_guardrails.py`, `11-basic-examples/code/06_guardrail.py`
-- `04-running-crews/code/4_3_agents_in_parallel.py`, `04-running-crews/code/4_4_async_crews.py`, `09-simple-patterns/code/9_3_parallel_agents.py`
-- `10-rag-with-crewai/code/03_chat_with_rag.py`
+- `09-flows/code/8_2_routing_and_state.py`, `09-flows/code/8_3_crews_inside_flows.py`, `12-basic-examples/code/10_flow.py`
+- `04-crewai-basics/code/3_4_process_types.py`, `08-advanced-crews/code/7_1_hierarchical_process.py`, `12-basic-examples/code/07_hierarchical.py`
+- `08-advanced-crews/code/7_2_memory.py`
+- `07-reliable-outputs/code/6_2_guardrails.py`, `10-simple-patterns/code/9_5_guardrails.py`, `12-basic-examples/code/06_guardrail.py`
+- `05-running-crews/code/4_3_agents_in_parallel.py`, `05-running-crews/code/4_4_async_crews.py`, `10-simple-patterns/code/9_3_parallel_agents.py`
+- `11-rag-with-crewai/code/03_chat_with_rag.py`
 
-**Medium priority (16 scripts — multi-agent relays, tools, batch kickoffs, HITL, metrics):**
-- `02-multi-agent-thinking/code/2_1_why_multi_agent.py`, `02-multi-agent-thinking/code/2_2_newsletter_pipeline.py`, `04-running-crews/code/4_2_agents_in_sequence.py`, `09-simple-patterns/code/9_2_multi_agent.py`
-- `01-agent-fundamentals/code/1_1_llm_vs_agent.py`, `03-crewai-basics/code/3_3_crewai_components.py`, `05-tools/code/5_1_types_of_tools.py`, `05-tools/code/5_2_out_of_the_box_tools.py`, `05-tools/code/5_3_third_party_tools.py`, `05-tools/code/5_4_custom_tools.py`, `11-basic-examples/code/04_custom_tool.py`, `12-simple-crew-agent/code/main.py`
-- `04-running-crews/code/4_1_kickoff_types.py`, `11-basic-examples/code/09_kickoff_for_each.py`, `09-simple-patterns/code/9_4_human_in_the_loop.py`, `11-basic-examples/code/08_llm_metrics.py`
+**Medium priority (15 scripts — multi-agent relays, tools, batch kickoffs, HITL, metrics):**
+- `02-multi-agent-thinking/code/2_1_why_multi_agent.py`, `02-multi-agent-thinking/code/2_2_newsletter_pipeline.py`, `05-running-crews/code/4_2_agents_in_sequence.py`, `10-simple-patterns/code/9_2_multi_agent.py`
+- `04-crewai-basics/code/3_3_crewai_components.py`, `06-tools/code/5_1_types_of_tools.py`, `06-tools/code/5_2_out_of_the_box_tools.py`, `06-tools/code/5_3_third_party_tools.py`, `06-tools/code/5_4_custom_tools.py`, `12-basic-examples/code/04_custom_tool.py`, `13-simple-crew-agent/code/main.py`
+- `05-running-crews/code/4_1_kickoff_types.py`, `12-basic-examples/code/09_kickoff_for_each.py`, `10-simple-patterns/code/9_4_human_in_the_loop.py`, `12-basic-examples/code/08_llm_metrics.py`
 
 </details>
 
@@ -263,8 +270,8 @@ Each trace is a **tree of spans**—every span is one step in your program's run
 
 | Where | What |
 |---|---|
-| [11-basic-examples/code/](11-basic-examples/md/basic-examples.md) | 10 quick single-file examples, including an **LLM metrics** script (tokens, timing, speed) |
-| [12-simple-crew-agent/code/](12-simple-crew-agent/md/simple-crew-agent.md) | A complete small project: an agent that researches a country and writes a Markdown fact sheet |
+| [12-basic-examples/code/](12-basic-examples/md/basic-examples.md) | 10 quick single-file examples, including an **LLM metrics** script (tokens, timing, speed) |
+| [13-simple-crew-agent/code/](13-simple-crew-agent/md/simple-crew-agent.md) | A complete small project: an agent that researches a country and writes a Markdown fact sheet |
 | [crew-ai.md](crew-ai.md) | Installation notes and the topic checklist |
-| [10-rag-with-crewai/](10-rag-with-crewai/md/rag-building.md) | Build a RAG pipeline (Postgres + Qdrant + local Ollama), with scripts in [10-rag-with-crewai/code/](10-rag-with-crewai/code/) |
+| [11-rag-with-crewai/](11-rag-with-crewai/md/rag-building.md) | Build a RAG pipeline (Postgres + Qdrant + local Ollama), with scripts in [11-rag-with-crewai/code/](11-rag-with-crewai/code/) |
 | [tutorials/](tutorials/README.md) | Multi-agent CrewAI + MCP Question-Answering project (PostgreSQL, Websites, PDFs, MinIO, Elasticsearch) with its own MLflow experiment (`Tinitiate-MCP-PostgreSQL-MinIO-QA`) |

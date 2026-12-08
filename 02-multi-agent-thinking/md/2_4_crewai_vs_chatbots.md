@@ -1,6 +1,6 @@
 # 2.4 CrewAI vs Chatbots
 
-[🏠 Home](../../README.md) · [⬅ 2.3 Design Question: Agent Overkill](2_3_agent_overkill.md) · [3.1 CrewAI: What Is It? ➡](../../03-crewai-basics/md/3_1_what_is_crewai.md)
+[🏠 Home](../../README.md) · [⬅ 2.3 Design Question: Agent Overkill](2_3_agent_overkill.md) · [3.1 Comparing Models: Ollama vs. Claude ➡](../../03-comparing-models/md/3_1_ollama_vs_claude.md)
 
 > **Module 2 · Thinking in Multi-Agent Systems** · 💻 Code: [2_4_crewai_vs_chatbots.py](../code/2_4_crewai_vs_chatbots.py)
 
@@ -104,4 +104,4 @@ Best for     Open-ended conversation          A job with a clear result
 
 ---
 
-[🏠 Home](../../README.md) · [⬅ 2.3 Design Question: Agent Overkill](2_3_agent_overkill.md) · [3.1 CrewAI: What Is It? ➡](../../03-crewai-basics/md/3_1_what_is_crewai.md)
+[🏠 Home](../../README.md) · [⬅ 2.3 Design Question: Agent Overkill](2_3_agent_overkill.md) · [3.1 Comparing Models: Ollama vs. Claude ➡](../../03-comparing-models/md/3_1_ollama_vs_claude.md)

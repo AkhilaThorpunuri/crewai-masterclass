@@ -68,14 +68,12 @@ Learn the topics below in order. Each one builds on the previous one.
 ### Topic 1: Setup
 * Install Python, the CrewAI command-line tool, and Ollama.
 * Download one or two small local models with Ollama.
-* Use CrewAI's command to create a starter project and look at the folders it makes.
 
 ### Topic 2: Core building blocks
 * **Agent:** a team member with a **role** (job title), a **goal** (what it wants to achieve), and a **backstory** (personality and expertise).
 * **Task:** a piece of work with a **description**, an **expected output**, and the agent who does it.
 * **Crew:** the team. It runs tasks **one after another (sequential)** or with a **manager agent that delegates (hierarchical)**.
 * **LLM:** the model each agent uses for thinking (Ollama or Claude).
-* **Config files:** CrewAI lets you describe agents and tasks in simple YAML files instead of code.
 
 ### Topic 3: Comparing models
 * Run the same crew with an Ollama model, then with Claude.

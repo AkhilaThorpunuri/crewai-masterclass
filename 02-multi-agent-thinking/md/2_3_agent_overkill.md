@@ -80,7 +80,7 @@ All three got the right answer, but code was **instant and free**. The LLM versi
 - **Fixed rules + exact answers → plain code.**
 - **One fuzzy language step → a single LLM call.**
 - **Decisions, tools, several steps → that's when an agent or crew earns its cost.**
-- Mixing is normal: in [Module 8](../../08-flows/md/8_1_flows_intro.md), Flows use code for the fixed parts and LLMs only where needed.
+- Mixing is normal: in [Module 8](../../09-flows/md/8_1_flows_intro.md), Flows use code for the fixed parts and LLMs only where needed.
 
 ## Try it yourself
 

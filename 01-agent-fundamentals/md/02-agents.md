@@ -31,7 +31,7 @@ or more tools.
 
 Accepts a string (`"gpt-4o"`, `"ollama/llama3.2"`, `"anthropic/claude-sonnet-4-5"`)
 or a `crewai.LLM` instance for explicit control over base URL, temperature,
-etc. See [08-llm-integration.md](../../11-basic-examples/md/08-llm-integration.md) for provider details.
+etc. See [08-llm-integration.md](../../12-basic-examples/md/08-llm-integration.md) for provider details.
 Different agents in the same crew can use different models — e.g. a cheap/fast
 model for a summarizer agent, a stronger model for the final writer agent.
 
@@ -53,7 +53,7 @@ rather than trusting defaults.
 ## `memory` and `cache`
 
 - `memory=True` on an agent lets it use CrewAI's memory system (short-term,
-  long-term, entity — see [06-memory-knowledge.md](../../07-advanced-crews/md/06-memory-knowledge.md))
+  long-term, entity — see [06-memory-knowledge.md](../../08-advanced-crews/md/06-memory-knowledge.md))
   to recall context across tasks/runs.
 - `cache=True` caches tool call results so identical tool calls (same tool,
   same args) within a run aren't re-executed — useful for expensive/rate-limited
@@ -67,7 +67,7 @@ default) or raises an error (`False`, forces you to redesign the task to
 produce less intermediate output). For local small-context models (e.g.
 `llama3.2` at 8k–128k depending on config), keep this on and design tools to
 return concise, structured results rather than raw dumps — this is exactly
-why [02_query_rag.py](../../10-rag-with-crewai/code/02_query_rag.py) in this repo reports exact
+why [02_query_rag.py](../../11-rag-with-crewai/code/02_query_rag.py) in this repo reports exact
 token counts per retrieved chunk, so you can size `top_k` before context
 becomes a problem.
 
@@ -82,7 +82,7 @@ single-tool-call lookup agent.
 ## Function-calling / structured output agents
 
 Pair an agent with `output_pydantic`/`output_json` on its **Task** (not the
-agent itself — see [03-tasks.md](../../03-crewai-basics/md/03-tasks.md)) to force machine-parseable
+agent itself — see [03-tasks.md](../../04-crewai-basics/md/03-tasks.md)) to force machine-parseable
 output. Whether this uses native function-calling under the hood depends on
 the provider; CrewAI falls back to instructed JSON output + parsing for
 providers/models without native structured-output support (relevant for
