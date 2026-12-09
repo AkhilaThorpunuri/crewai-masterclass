@@ -3,275 +3,194 @@
 
 ![CrewAI banner](crewai-banner.png)
 
-A beginner-friendly course on **CrewAI**. You don't need any background in AI agents. Every topic has an **explanation page** (plain English + diagrams) and a **runnable script** (one idea, fully commented, with real output).
+A progressive, beginner-to-advanced course on **CrewAI** structured around the learning path in [model-lifecycle/llm-model.md](model-lifecycle/llm-model.md). Each folder represents one level of mastery — starting from setup and pure CrewAI foundations, then progressing through model comparison, tools, RAG & memory, running crews, flows & multi-agent orchestration, LLMOps, and end-to-end projects — using real-world examples across **Retail**, **Banking**, **Medical**, and **Education**.
 
 ---
 
-## How this course works
-
-```mermaid
-flowchart LR
-    MD["📖 &lt;module&gt;/md/topic.md<br/>read: the idea, diagrams,<br/>sample output"] --> PY["💻 &lt;module&gt;/code/topic.py<br/>run: one self-contained<br/>script per topic"] --> TRY["🧪 'Try it yourself'<br/>change one thing,<br/>run again"]
-```
-
-- **Read** the topic page in `<module>/md/`, then **run** its matching script in `<module>/code/`.
-- Every script is **self-contained**: it reads the LLM key from `settings.config` and runs on its own.
-- Every page has **🏠 Home · ⬅ Previous · Next ➡** links at the top and bottom.
-- Start with **Module 0** to set up, then go in order. Each topic builds on the last.
+## Course Structure
 
 ```text
 crew-ai-masterclass/
-├── README.md                  ← you are here
-├── settings.config            ← your LLM key (git-ignored)
-├── 00-getting-started/        ← topic folder
-│   ├── md/                    ← explanation pages
-│   └── code/                  ← runnable scripts
-├── 01-agent-fundamentals/
-│   ├── md/
-│   └── code/
-├── ...
-└── 10-simple-patterns/
-    ├── md/
-    └── code/
+├── README.md                       ← you are here
+├── settings.config                 ← your LLM API keys (git-ignored)
+├── 00-getting-started/             ← Setup, API keys, Ollama, Glossary (md/ + code/)
+├── 01-crewai-foundations/          ← Foundations ONLY: LLM, Agent, Task, First Crew (md/ + code/)
+├── 02-comparing-models/            ← Local Ollama vs Cloud APIs, Cost/Quality/Privacy, Metrics (md/ + code/)
+├── 03-tools/                       ← Built-in, Third-party & Custom BaseTool (md/ + code/)
+├── 04-knowledge-rag-memory/        ← Memory, Embeddings & Local RAG with Qdrant/Ollama (md/ + code/)
+├── 05-running-crews/               ← Sequential vs Hierarchical, Kickoff Types, Parallel, Async (md/ + code/)
+├── 06-flows-and-multi-agent/       ← Multi-Agent Pipelines, Delegation, Flows, Routing, HITL (md/ + code/)
+├── 07-llmops-and-reliability/      ← Structured Outputs, Guardrails, MLflow Tracing, Deployment (md/ + code/)
+├── 08-projects/                    ← Multi-Domain Pattern Showcase & End-to-End Projects (md/ + code/)
+├── common/                         ← Shared RAG helpers
+├── model-lifecycle/                ← MLflow + CrewAI curriculum roadmap
+└── tutorials/                      ← Standalone Multi-Agent MCP QA Tutorial (kept separate)
 ```
-
-## Learning path
 
 ```mermaid
 flowchart LR
-    M0["0️⃣ Getting<br/>Started"] --> M1["1️⃣ Agent<br/>Fundamentals"] --> M2["2️⃣ Multi-Agent<br/>Thinking"] --> M3["3️⃣ CrewAI<br/>Basics"] --> M4["4️⃣ Running<br/>Crews"]
-    M4 --> M5["5️⃣ Tools"] --> M6["6️⃣ Reliable<br/>Outputs"] --> M7["7️⃣ Advanced<br/>Crews"] --> M8["8️⃣ Flows"] --> M9["9️⃣ Simple<br/>Patterns"]
-    M3 -. "short on time? jump to" .-> M9
+    M0["00 Getting<br/>Started"] --> M1["01 CrewAI<br/>Foundations"] --> M2["02 Comparing<br/>Models"] --> M3["03 Tools"] --> M4["04 Knowledge,<br/>RAG &amp; Memory"]
+    M4 --> M5["05 Running<br/>Crews"] --> M6["06 Flows &amp;<br/>Multi-Agent"] --> M7["07 LLMOps &amp;<br/>Reliability"] --> M8["08 Projects"]
 ```
-
-> **In a hurry?** After Module 3, try **[Module 9: Simple Patterns](#module-9-simple-patterns-problems--solutions)**: five tiny problem → solution examples (single agent, multi agent, parallel, human-in-the-loop, guardrails).
 
 ---
 
 ## Table of Contents
 
-### Module 0: Getting Started
+### Module 0: Getting Started (`00-getting-started/`)
 
 | # | Topic | Code | You'll learn |
 |---|---|---|---|
-| 0.1 | [Setup & LLM Keys](00-getting-started/md/0_1_setup_and_keys.md) | [0_1_check_setup.py](00-getting-started/code/0_1_check_setup.py) | Install CrewAI, add your key, check everything works |
-| 0.2 | [Words You Need to Know](00-getting-started/md/0_2_words_you_need_to_know.md) | [0_2_glossary_in_code.py](00-getting-started/code/0_2_glossary_in_code.py) | The 10 words CrewAI uses everywhere, in real code |
+| 0.1 | [Setup & LLM Keys](00-getting-started/md/0_1_setup_and_keys.md) | [0_1_check_setup.py](00-getting-started/code/0_1_check_setup.py) | Install Python, CrewAI, Ollama, add any API key, and verify setup |
+| 0.2 | [Words You Need to Know](00-getting-started/md/0_2_words_you_need_to_know.md) | [0_2_glossary_in_code.py](00-getting-started/code/0_2_glossary_in_code.py) | Core CrewAI vocabulary mapped directly to a tiny runnable script |
 
-### Module 1: Agent Fundamentals
-
-| # | Topic | Code | You'll learn |
-|---|---|---|---|
-| 1.1 | [LLM vs Agent](01-agent-fundamentals/md/1_1_llm_vs_agent.md) | [1_1_llm_vs_agent.py](01-agent-fundamentals/code/1_1_llm_vs_agent.py) | Why an agent with tools beats a plain LLM; levels of autonomy |
-| 1.2 | [Components of Agents](01-agent-fundamentals/md/1_2_components_of_agents.md) | [1_2_components_of_agents.py](01-agent-fundamentals/code/1_2_components_of_agents.py) | Brain, identity, tools, limits, and the hidden prompt they become |
-| 1.3 | [Characteristics of Agents](01-agent-fundamentals/md/1_3_characteristics_of_agents.md) | [1_3_characteristics_of_agents.py](01-agent-fundamentals/code/1_3_characteristics_of_agents.py) | The think → act → observe loop, the scratchpad, and `max_iter` |
-
-### Module 2: Thinking in Multi-Agent Systems
+### Module 1: CrewAI Foundations (`01-crewai-foundations/`)
+*Pure foundations only — LLM, Agent, Task, and your first Crew (process types and memory are covered in later modules).*
 
 | # | Topic | Code | You'll learn |
 |---|---|---|---|
-| 2.1 | [Why Multi-Agent Systems?](02-multi-agent-thinking/md/2_1_why_multi_agent.md) | [2_1_why_multi_agent.py](02-multi-agent-thinking/code/2_1_why_multi_agent.py) | One generalist vs three specialists: quality vs cost |
-| 2.2 | [Newsletter Pipeline Example](02-multi-agent-thinking/md/2_2_newsletter_pipeline.md) | [2_2_newsletter_pipeline.py](02-multi-agent-thinking/code/2_2_newsletter_pipeline.py) | Designing a real pipeline: steps, owners, handoffs |
-| 2.3 | [Design Question: Agent Overkill](02-multi-agent-thinking/md/2_3_agent_overkill.md) | [2_3_agent_overkill.py](02-multi-agent-thinking/code/2_3_agent_overkill.py) | When plain code or one LLM call beats a crew |
-| 2.4 | [CrewAI vs Chatbots](02-multi-agent-thinking/md/2_4_crewai_vs_chatbots.md) | [2_4_crewai_vs_chatbots.py](02-multi-agent-thinking/code/2_4_crewai_vs_chatbots.py) | Conversations vs jobs |
+| 1.1 | [What Is CrewAI?](01-crewai-foundations/md/1_1_what_is_crewai.md) | [1_1_what_is_crewai.py](01-crewai-foundations/code/1_1_what_is_crewai.py) | The smallest CrewAI program, line by line; CrewAI vs LangGraph/AutoGen |
+| 1.2 | [LLM vs Agent](01-crewai-foundations/md/1_2_llm_vs_agent.md) | [1_2_llm_vs_agent.py](01-crewai-foundations/code/1_2_llm_vs_agent.py) | Why an agent with tools beats a plain LLM; levels of autonomy |
+| 1.3 | [Components of Agents](01-crewai-foundations/md/1_3_agent_components.md) | [1_3_agent_components.py](01-crewai-foundations/code/1_3_agent_components.py) | Brain (`llm`), identity (`role`/`goal`/`backstory`), tools, and the hidden prompt |
+| 1.4 | [Characteristics of Agents](01-crewai-foundations/md/1_4_agent_characteristics.md) | [1_4_agent_characteristics.py](01-crewai-foundations/code/1_4_agent_characteristics.py) | Think → act → observe ReAct loop, scratchpad, and `max_iter` |
+| 1.5 | [Agent Design Philosophy](01-crewai-foundations/md/1_5_agent_design_philosophy.md) | [1_5_agent_design_philosophy.py](01-crewai-foundations/code/1_5_agent_design_philosophy.py) | Modeling your AI team like a real company: vague vs sharp agents |
+| 1.6 | [Tasks & Crew Basics](01-crewai-foundations/md/1_6_tasks_and_crew_basics.md) | [1_6_tasks_and_crew_basics.py](01-crewai-foundations/code/1_6_tasks_and_crew_basics.py) | Tasks, `expected_output`, `context`, and inspecting `CrewOutput` |
+| 1.7 | [Domain Agents: Retail, Banking & Medical](01-crewai-foundations/md/1_7_domain_agents_retail_banking_medical.md) | [1_7_domain_agents_retail_banking_medical.py](01-crewai-foundations/code/1_7_domain_agents_retail_banking_medical.py) | Tool-using agents solving real Retail returns, Banking fraud, and Medical safety tasks |
+| 1.8 | [Domain Crews: Retail, Banking & Education](01-crewai-foundations/md/1_8_domain_crews_retail_banking_education.md) | [1_8_domain_crews_retail_banking_education.py](01-crewai-foundations/code/1_8_domain_crews_retail_banking_education.py) | Core CrewAI building blocks applied to Retail restock, Banking alerts, and Education feedback |
+| Ref | [Foundations](01-crewai-foundations/md/ref_foundations.md) · [Agents](01-crewai-foundations/md/ref_agents.md) · [Tasks](01-crewai-foundations/md/ref_tasks.md) | — | Deep-dive reference guides for Foundations, Agents, and Tasks |
 
-### Module 3: Comparing Models
-
-| # | Topic | Code | You'll learn |
-|---|---|---|---|
-| 3.1 | [Ollama vs. Claude](03-comparing-models/md/3_1_ollama_vs_claude.md) | [3_1_ollama_vs_claude.py](03-comparing-models/code/3_1_ollama_vs_claude.py) | Run the same crew on Ollama & Claude; compare quality, instructions, and tool reliability |
-| 3.2 | [Cost vs. Quality vs. Privacy](03-comparing-models/md/3_2_cost_quality_privacy.md) | [3_1_ollama_vs_claude.py](03-comparing-models/code/3_1_ollama_vs_claude.py) | Trade-offs between local Ollama and Claude API; when to use which model |
-
-### Module 4: CrewAI Basics
+### Module 2: Comparing Models (`02-comparing-models/`)
 
 | # | Topic | Code | You'll learn |
 |---|---|---|---|
-| 4.1 | [CrewAI: What Is It?](04-crewai-basics/md/3_1_what_is_crewai.md) | [3_1_what_is_crewai.py](04-crewai-basics/code/3_1_what_is_crewai.py) | The smallest CrewAI program, line by line; CrewAI vs other frameworks |
-| 4.2 | [CrewAI Philosophy](04-crewai-basics/md/3_2_crewai_philosophy.md) | [3_2_crewai_philosophy.py](04-crewai-basics/code/3_2_crewai_philosophy.py) | Model your team like a real company: vague vs sharp agents |
-| 4.3 | [CrewAI Components](04-crewai-basics/md/3_3_crewai_components.md) | [3_3_crewai_components.py](04-crewai-basics/code/3_3_crewai_components.py) | Every component in one program, and the CrewOutput object |
-| 4.4 | [CrewAI Process Types](04-crewai-basics/md/3_4_process_types.md) | [3_4_process_types.py](04-crewai-basics/code/3_4_process_types.py) | Sequential vs hierarchical, side by side |
+| 2.1 | [Local (Ollama) vs. Cloud APIs](02-comparing-models/md/2_1_local_vs_cloud_models.md) | [2_1_local_vs_cloud_models.py](02-comparing-models/code/2_1_local_vs_cloud_models.py) | Run the exact same crew on Ollama & any Cloud API (Gemini, Claude, OpenAI, Groq, OpenRouter, NVIDIA) |
+| 2.2 | [Cost vs. Quality vs. Privacy](02-comparing-models/md/2_2_cost_quality_privacy.md) | [2_1_local_vs_cloud_models.py](02-comparing-models/code/2_1_local_vs_cloud_models.py) | Trade-offs between local models and hosted APIs; when to pick which |
+| 2.3 | [Domain Model Comparison](02-comparing-models/md/2_3_domain_model_comparison.md) | [2_3_domain_model_comparison.py](02-comparing-models/code/2_3_domain_model_comparison.py) | Testing strict formatting & accuracy across Retail, Banking, and Medical prompts |
+| 2.4 | [LLM Metrics & Integration](02-comparing-models/md/ref_llm_integration.md) | [2_4_llm_metrics.py](02-comparing-models/code/2_4_llm_metrics.py) | Measure latency, read time, token speed, and provider wiring |
 
-### Module 5: Running Crews
-
-| # | Topic | Code | You'll learn |
-|---|---|---|---|
-| 5.1 | [Types of Kickoff](05-running-crews/md/4_1_kickoff_types.md) | [4_1_kickoff_types.py](05-running-crews/code/4_1_kickoff_types.py) | `kickoff`, `kickoff_for_each`, `kickoff_async`, `kickoff_for_each_async`, and when to use each |
-| 5.2 | [Agents in Sequence](05-running-crews/md/4_2_agents_in_sequence.md) | [4_2_agents_in_sequence.py](05-running-crews/code/4_2_agents_in_sequence.py) | One full run step by step, with a live timeline |
-| 5.3 | [Agents in Parallel](05-running-crews/md/4_3_agents_in_parallel.md) | [4_3_agents_in_parallel.py](05-running-crews/code/4_3_agents_in_parallel.py) | `async_execution=True` and joining results with `context` |
-| 5.4 | [Async Crews](05-running-crews/md/4_4_async_crews.md) | [4_4_async_crews.py](05-running-crews/code/4_4_async_crews.py) | Whole crews at once with `asyncio.gather` |
-
-### Module 6: Tools
+### Module 3: Tools (`03-tools/`)
 
 | # | Topic | Code | You'll learn |
 |---|---|---|---|
-| 6.1 | [Types of Tools](06-tools/md/5_1_types_of_tools.md) | [5_1_types_of_tools.py](06-tools/code/5_1_types_of_tools.py) | Out-of-the-box, third-party and custom; agent-level vs task-level |
-| 6.2 | [Out-of-the-box Tools](06-tools/md/5_2_out_of_the_box_tools.md) | [5_2_out_of_the_box_tools.py](06-tools/code/5_2_out_of_the_box_tools.py) | The `crewai-tools` package: files, web, search |
-| 6.3 | [Third-party Tools](06-tools/md/5_3_third_party_tools.md) | [5_3_third_party_tools.py](06-tools/code/5_3_third_party_tools.py) | LangChain tools and MCP servers |
-| 6.4 | [Building Custom Tools](06-tools/md/5_4_custom_tools.md) | [5_4_custom_tools.py](06-tools/code/5_4_custom_tools.py) | `@tool`, `BaseTool` + schema, errors, caching |
+| 3.1 | [Types of Tools](03-tools/md/3_1_types_of_tools.md) | [3_1_types_of_tools.py](03-tools/code/3_1_types_of_tools.py) | Out-of-the-box, third-party, and custom; agent-level vs task-level |
+| 3.2 | [Out-of-the-box Tools](03-tools/md/3_2_out_of_the_box_tools.md) | [3_2_out_of_the_box_tools.py](03-tools/code/3_2_out_of_the_box_tools.py) | Using `crewai-tools` for files, web, and search |
+| 3.3 | [Third-party Tools](03-tools/md/3_3_third_party_tools.md) | [3_3_third_party_tools.py](03-tools/code/3_3_third_party_tools.py) | LangChain tools and MCP servers |
+| 3.4 | [Building Custom Tools](03-tools/md/3_4_custom_tools.md) | [3_4_custom_tools.py](03-tools/code/3_4_custom_tools.py) | `@tool`, `BaseTool` + Pydantic schemas, errors, and caching |
+| 3.5 | [Domain Custom Tools (Retail, Banking, Education)](03-tools/md/3_5_domain_custom_tools.md) | [3_5_domain_custom_tools.py](03-tools/code/3_5_domain_custom_tools.py) | Typed `InventoryLookupTool`, `AccountLimitTool`, and `GradebookLookupTool` |
+| Ref | [Tools Reference](03-tools/md/ref_tools.md) | — | Deep-dive reference on tool design & error handling |
 
-### Module 7: Reliable Outputs
-
-| # | Topic | Code | You'll learn |
-|---|---|---|---|
-| 7.1 | [Structured Outputs with Pydantic](07-reliable-outputs/md/6_1_structured_outputs.md) | [6_1_structured_outputs.py](07-reliable-outputs/code/6_1_structured_outputs.py) | Turn AI text into typed Python objects |
-| 7.2 | [Guardrails](07-reliable-outputs/md/6_2_guardrails.md) | [6_2_guardrails.py](07-reliable-outputs/code/6_2_guardrails.py) | Check outputs with code and make the agent retry |
-
-### Module 8: Advanced Crews
+### Module 4: Knowledge, RAG & Memory (`04-knowledge-rag-memory/`)
 
 | # | Topic | Code | You'll learn |
 |---|---|---|---|
-| 8.1 | [Hierarchical Process](08-advanced-crews/md/7_1_hierarchical_process.md) | [7_1_hierarchical_process.py](08-advanced-crews/code/7_1_hierarchical_process.py) | A custom manager that delegates, with a delegation log |
-| 8.2 | [Memory in CrewAI](08-advanced-crews/md/7_2_memory.md) | [7_2_memory.py](08-advanced-crews/code/7_2_memory.py) | Remember and recall by meaning; crews that remember you |
+| 4.1 | [Memory in CrewAI](04-knowledge-rag-memory/md/4_1_memory_in_crewai.md) | [4_1_memory_in_crewai.py](04-knowledge-rag-memory/code/4_1_memory_in_crewai.py) | Remember and recall by meaning across Crew runs using embeddings + LanceDB |
+| 4.2 | [RAG with CrewAI (Postgres + Qdrant + Ollama)](04-knowledge-rag-memory/md/4_2_rag_with_crewai.md) | [4_2_build_rag.py](04-knowledge-rag-memory/code/4_2_build_rag.py) · [4_3_query_rag.py](04-knowledge-rag-memory/code/4_3_query_rag.py) · [4_4_chat_with_rag.py](04-knowledge-rag-memory/code/4_4_chat_with_rag.py) | Build embeddings, query Qdrant with token sizing, and ground a CrewAI agent |
+| Ref | [Memory & Knowledge Reference](04-knowledge-rag-memory/md/ref_memory_knowledge.md) | — | Deep-dive reference on short-term, long-term, entity memory & knowledge sources |
 
-### Module 9: Flows
+### Module 5: Running Crews (`05-running-crews/`)
 
 | # | Topic | Code | You'll learn |
 |---|---|---|---|
-| 9.1 | [Flows in CrewAI](09-flows/md/8_1_flows_intro.md) | [8_1_flows_intro.py](09-flows/code/8_1_flows_intro.py) | `@start` / `@listen`; Crew vs Flow |
-| 9.2 | [Routing & State](09-flows/md/8_2_routing_and_state.md) | [8_2_routing_and_state.py](09-flows/code/8_2_routing_and_state.py) | `@router`, typed state, `or_` |
-| 9.3 | [Crews inside Flows](09-flows/md/8_3_crews_inside_flows.md) | [8_3_crews_inside_flows.py](09-flows/code/8_3_crews_inside_flows.py) | Crews as steps + a quality gate that loops |
+| 5.1 | [CrewAI Process Types (Sequential vs. Hierarchical)](05-running-crews/md/5_1_process_types.md) | [5_1_process_types.py](05-running-crews/code/5_1_process_types.py) | Compare `Process.sequential` vs. `Process.hierarchical` side by side |
+| 5.2 | [Types of Kickoff](05-running-crews/md/5_2_kickoff_types.md) | [5_2_kickoff_types.py](05-running-crews/code/5_2_kickoff_types.py) | `kickoff`, `kickoff_for_each`, `kickoff_async`, `kickoff_for_each_async` |
+| 5.3 | [Agents in Sequence](05-running-crews/md/5_3_agents_in_sequence.md) | [5_3_agents_in_sequence.py](05-running-crews/code/5_3_agents_in_sequence.py) | Step-by-step sequential run with a live timeline |
+| 5.4 | [Agents in Parallel](05-running-crews/md/5_4_agents_in_parallel.md) | [5_4_agents_in_parallel.py](05-running-crews/code/5_4_agents_in_parallel.py) | `async_execution=True` and joining parallel outputs with `context` |
+| 5.5 | [Async Crews](05-running-crews/md/5_5_async_crews.md) | [5_5_async_crews.py](05-running-crews/code/5_5_async_crews.py) | Running whole crews concurrently with `asyncio.gather` |
+| 5.6 | [Domain Running Crews (Banking, Medical, Retail)](05-running-crews/md/5_6_domain_running_crews.md) | [5_6_domain_running_crews.py](05-running-crews/code/5_6_domain_running_crews.py) | Parallel Banking risk checks, Sequential Medical triage, and Batch Retail ticket routing |
+| Ref | [Crews & Process Reference](05-running-crews/md/ref_crews_process.md) | — | Deep-dive reference on process orchestration and callbacks |
 
-### Module 10: Simple Patterns (problems & solutions)
+### Module 6: Flows & Multi-Agent Patterns (`06-flows-and-multi-agent/`)
 
-Small, everyday problems, each solved with one pattern. Short scripts, no extras.
-
-| # | Pattern | Code | The problem it solves |
+| # | Topic | Code | You'll learn |
 |---|---|---|---|
-| 9.1 | [Single Agent](10-simple-patterns/md/9_1_single_agent.md) | [9_1_single_agent.py](10-simple-patterns/code/9_1_single_agent.py) | Reply politely to an angry customer review |
-| 9.2 | [Multi Agent (a relay)](10-simple-patterns/md/9_2_multi_agent.md) | [9_2_multi_agent.py](10-simple-patterns/code/9_2_multi_agent.py) | Turn messy meeting notes into a clean team email |
-| 9.3 | [Parallel Agents](10-simple-patterns/md/9_3_parallel_agents.md) | [9_3_parallel_agents.py](10-simple-patterns/code/9_3_parallel_agents.py) | Get 3 expert opinions at once, then a go / no-go |
-| 9.4 | [Human in the Loop (HITL)](10-simple-patterns/md/9_4_human_in_the_loop.md) | [9_4_human_in_the_loop.py](10-simple-patterns/code/9_4_human_in_the_loop.py) | Don't send a customer email until a person approves it |
-| 9.5 | [Guardrails](10-simple-patterns/md/9_5_guardrails.md) | [9_5_guardrails.py](10-simple-patterns/code/9_5_guardrails.py) | Make sure a product description is short and shows the price |
+| 6.1 | [Why Multi-Agent Systems?](06-flows-and-multi-agent/md/6_1_why_multi_agent.md) | [6_1_why_multi_agent.py](06-flows-and-multi-agent/code/6_1_why_multi_agent.py) | One generalist vs. three specialists: quality vs. cost |
+| 6.2 | [Domain Multi-Agent Pipelines (Banking, Medical, Education)](06-flows-and-multi-agent/md/6_2_domain_multi_agent_pipelines.md) | [6_2_domain_multi_agent_pipelines.py](06-flows-and-multi-agent/code/6_2_domain_multi_agent_pipelines.py) | Real specialist relays for Loan pre-qualification, Clinical intake, and Lesson-to-Quiz |
+| 6.3 | [Design Question: Agent Overkill](06-flows-and-multi-agent/md/6_3_agent_overkill.md) | [6_3_agent_overkill.py](06-flows-and-multi-agent/code/6_3_agent_overkill.py) | When plain code or one LLM call beats a crew |
+| 6.4 | [CrewAI vs Chatbots](06-flows-and-multi-agent/md/6_4_crewai_vs_chatbots.md) | [6_4_crewai_vs_chatbots.py](06-flows-and-multi-agent/code/6_4_crewai_vs_chatbots.py) | Conversations vs. autonomous deliverable jobs |
+| 6.5 | [Hierarchical Process](06-flows-and-multi-agent/md/6_5_hierarchical_process.md) | [6_5_hierarchical_process.py](06-flows-and-multi-agent/code/6_5_hierarchical_process.py) | Custom `manager_agent` delegating work with a delegation log |
+| 6.6 | [Domain Hierarchical Delegation (Banking, Medical, Education)](06-flows-and-multi-agent/md/6_6_domain_hierarchical_delegation.md) | [6_6_domain_hierarchical_delegation.py](06-flows-and-multi-agent/code/6_6_domain_hierarchical_delegation.py) | Branch Manager, Care Coordinator, and Academic Dean coordinating domain specialists |
+| 6.7 | [Flows in CrewAI](06-flows-and-multi-agent/md/6_7_flows_intro.md) | [6_7_flows_intro.py](06-flows-and-multi-agent/code/6_7_flows_intro.py) | `@start` / `@listen` event-driven orchestration |
+| 6.8 | [Routing & State](06-flows-and-multi-agent/md/6_8_routing_and_state.md) | [6_8_routing_and_state.py](06-flows-and-multi-agent/code/6_8_routing_and_state.py) | `@router`, typed Pydantic state, and `or_` listeners |
+| 6.9 | [Crews inside Flows](06-flows-and-multi-agent/md/6_9_crews_inside_flows.md) | [6_9_crews_inside_flows.py](06-flows-and-multi-agent/code/6_9_crews_inside_flows.py) | Crews as steps + a deterministic code quality gate that loops |
+| 6.10 | [Domain Flows & Routing (Banking, Medical, Retail)](06-flows-and-multi-agent/md/6_10_domain_flows_routing.md) | [6_10_domain_flows_routing.py](06-flows-and-multi-agent/code/6_10_domain_flows_routing.py) | Loan approval routing, Patient urgency triage, and Retail return window routing |
+| 6.11 | [Human in the Loop (HITL)](06-flows-and-multi-agent/md/6_11_human_in_the_loop.md) | [6_11_human_in_the_loop.py](06-flows-and-multi-agent/code/6_11_human_in_the_loop.py) | Pause for human approval before finalizing output |
+| 6.12 | [Mixing Models (Cloud Planner + Local Worker)](06-flows-and-multi-agent/md/6_12_mixing_models.md) | [6_12_mixing_models.py](06-flows-and-multi-agent/code/6_12_mixing_models.py) | Strong cloud LLM plans + local Ollama drafts across Banking, Medical, and Retail |
+| Ref | [Flows Reference](06-flows-and-multi-agent/md/ref_flows.md) | — | Deep-dive reference on Flow state and composition |
 
-```mermaid
-flowchart LR
-    Q{"What does<br/>your job need?"} -- "one skill" --> P1["9.1 Single agent"]
-    Q -- "several skills, in order" --> P2["9.2 Multi agent"]
-    Q -- "independent opinions" --> P3["9.3 Parallel agents"]
-    Q -- "a person must approve" --> P4["9.4 Human in the loop"]
-    Q -- "rules code can check" --> P5["9.5 Guardrails"]
-```
+### Module 7: LLMOps & Reliability (`07-llmops-and-reliability/`)
+
+| # | Topic | Code | You'll learn |
+|---|---|---|---|
+| 7.1 | [Structured Outputs with Pydantic](07-llmops-and-reliability/md/7_1_structured_outputs.md) | [7_1_structured_outputs.py](07-llmops-and-reliability/code/7_1_structured_outputs.py) | Turn AI text into validated Python objects |
+| 7.2 | [Guardrails](07-llmops-and-reliability/md/7_2_guardrails.md) | [7_2_guardrails.py](07-llmops-and-reliability/code/7_2_guardrails.py) | Validate outputs with Python rules and auto-retry with feedback |
+| 7.3 | [Domain Guardrails (Banking, Medical, Retail)](07-llmops-and-reliability/md/7_3_domain_guardrails.md) | [7_3_domain_guardrails.py](07-llmops-and-reliability/code/7_3_domain_guardrails.py) | Banking compliance, mandatory Medical clinician disclaimer, and Retail price/word caps |
+| 7.4 | [LLM-as-a-Judge Evaluation (MLflow)](07-llmops-and-reliability/md/7_4_llm_as_a_judge_eval.md) | [7_4_llm_as_a_judge_eval.py](07-llmops-and-reliability/code/7_4_llm_as_a_judge_eval.py) | Grade Banking, Medical, and Retail answers (1–5 rubric) and log scores in MLflow |
+| Ref | [Testing & Observability](07-llmops-and-reliability/md/ref_testing_observability.md) · [Deployment](07-llmops-and-reliability/md/ref_deployment.md) | — | Production testing, MLflow observability, rate limits, and FastAPI/CLI deployment |
+
+### Module 8: Projects (`08-projects/`)
+
+| # | Project | Code | What it builds |
+|---|---|---|---|
+| 8.1 | [Multi-Domain Pattern Showcase (Retail, Banking, Education)](08-projects/md/8_1_domain_patterns_showcase.md) | [8_1_domain_patterns_showcase.py](08-projects/code/8_1_domain_patterns_showcase.py) | Parallel Retail pricing/stock verdict, Banking compliance relay, and Guardrailed Education study plan |
+| 8.2 | [Newsletter Pipeline](08-projects/md/8_2_newsletter_pipeline.md) | [8_2_newsletter_pipeline.py](08-projects/code/8_2_newsletter_pipeline.py) | End-to-end 3-agent Research → Write → Edit Markdown generator |
+| 8.3 | [Country Research Crew](08-projects/md/8_3_country_research_crew.md) | [country-research-crew/](08-projects/code/country-research-crew/main.py) | Multi-file CrewAI app (`agent.py`, `llm.py`, `tasks.py`, `tools.py`, `main.py`) generating country fact sheets |
+| Ref | [Applied Projects Guide](08-projects/md/ref_applied_projects.md) | — | Ideas and architecture notes for production CrewAI projects |
 
 ---
 
-## Quick start
+## Quick Start
 
 ```powershell
-pip install uv
-uv venv --python 3.13 .venv
-uv pip install --python .venv\Scripts\python.exe crewai crewai-tools langchain-community wikipedia requests mlflow
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Then add your key to `settings.config` in the repo root and run the check:
+Add **any** supported API key to `settings.config` in the repo root (git-ignored) — or run completely free with local **Ollama** (`ollama pull llama3.2:3b`):
 
 ```text
-NVDIA_API_KEY='nvapi-...'
+# Add any one of these (first valid key wins; falls back to local Ollama if unset):
+GEMINI_API_KEY='...'
+# OPENAI_API_KEY='sk-...'
+# ANTHROPIC_API_KEY='sk-ant-...'
+# GROQ_API_KEY='gsk_...'
+# OPENROUTER_API_KEY='sk-or-...'
+# NVIDIA_API_KEY='nvapi-...'
 ```
+
+Then run the setup check:
 
 ```powershell
-.venv\Scripts\python 00-getting-started\code\0_1_check_setup.py
+.\.venv\Scripts\python.exe 00-getting-started\code\0_1_check_setup.py
 ```
-
-Full details: [0.1 Setup & LLM Keys](00-getting-started/md/0_1_setup_and_keys.md).
 
 ---
 
 ## MLflow Tracing (Observability)
 
-All **29 high- and medium-priority scripts** in this repo include their own self-contained **MLflow Tracing** block (`mlflow.crewai.autolog()`), pre-configured to log to:
+All multi-step, tool-using, parallel, hierarchical, Flow, guardrail, memory, and multi-domain scripts include self-contained **MLflow Tracing** (`mlflow.crewai.autolog()`) pre-configured for:
 
 - **Tracking URI:** `http://localhost:5000/`
 - **Experiment:** `crewai-masterclass`
 
-Every time you run one of those scripts, MLflow automatically records the full execution tree (agents, tasks, prompts, tool calls, retries, delegation, and timing).
-
 ### 1. Start the local MLflow server
-
-In a separate terminal (from the repo root), start MLflow on port `5000`:
-
 ```powershell
-.venv\Scripts\mlflow server --host 127.0.0.1 --port 5000
+.\.venv\Scripts\mlflow.exe server --host 127.0.0.1 --port 5000
 ```
+*(If the server isn't running, scripts immediately print a warning with this command and continue running without hanging.)*
 
-Leave it running while you execute scripts.
-
-### 2. Run any traced script
-
-Run any of the instrumented scripts as usual—no extra flags required. Great ones to try first:
-
+### 2. Run any traced script & open the UI
 ```powershell
-# Flow + routing loop + nested Crews
-.venv\Scripts\python 09-flows\code\8_3_crews_inside_flows.py "Python tips"
-
-# Hierarchical manager delegating to 3 specialists
-.venv\Scripts\python 08-advanced-crews\code\7_1_hierarchical_process.py
-
-# Parallel tasks overlapping on a Gantt timeline
-.venv\Scripts\python 05-running-crews\code\4_3_agents_in_parallel.py "electric cars"
-
-# Guardrail failures + automatic retry with feedback
-.venv\Scripts\python 07-reliable-outputs\code\6_2_guardrails.py
-
-# Memory remember/recall across two Crew runs
-.venv\Scripts\python 08-advanced-crews\code\7_2_memory.py
-
-# RAG tool-calling agent (local Ollama + Qdrant)
-.venv\Scripts\python 11-rag-with-crewai\code\03_chat_with_rag.py --question "What laptops do you have in stock?"
+.\.venv\Scripts\python.exe 05-running-crews\code\5_6_domain_running_crews.py --domain banking
+.\.venv\Scripts\python.exe 06-flows-and-multi-agent\code\6_10_domain_flows_routing.py
 ```
-
-<details>
-<summary><strong>Full list of all 29 traced scripts (High &amp; Medium priority)</strong></summary>
-
-**High priority (14 scripts — Flows, delegation, memory, guardrails, parallelism, RAG):**
-- `09-flows/code/8_2_routing_and_state.py`, `09-flows/code/8_3_crews_inside_flows.py`, `12-basic-examples/code/10_flow.py`
-- `04-crewai-basics/code/3_4_process_types.py`, `08-advanced-crews/code/7_1_hierarchical_process.py`, `12-basic-examples/code/07_hierarchical.py`
-- `08-advanced-crews/code/7_2_memory.py`
-- `07-reliable-outputs/code/6_2_guardrails.py`, `10-simple-patterns/code/9_5_guardrails.py`, `12-basic-examples/code/06_guardrail.py`
-- `05-running-crews/code/4_3_agents_in_parallel.py`, `05-running-crews/code/4_4_async_crews.py`, `10-simple-patterns/code/9_3_parallel_agents.py`
-- `11-rag-with-crewai/code/03_chat_with_rag.py`
-
-**Medium priority (15 scripts — multi-agent relays, tools, batch kickoffs, HITL, metrics):**
-- `02-multi-agent-thinking/code/2_1_why_multi_agent.py`, `02-multi-agent-thinking/code/2_2_newsletter_pipeline.py`, `05-running-crews/code/4_2_agents_in_sequence.py`, `10-simple-patterns/code/9_2_multi_agent.py`
-- `04-crewai-basics/code/3_3_crewai_components.py`, `06-tools/code/5_1_types_of_tools.py`, `06-tools/code/5_2_out_of_the_box_tools.py`, `06-tools/code/5_3_third_party_tools.py`, `06-tools/code/5_4_custom_tools.py`, `12-basic-examples/code/04_custom_tool.py`, `13-simple-crew-agent/code/main.py`
-- `05-running-crews/code/4_1_kickoff_types.py`, `12-basic-examples/code/09_kickoff_for_each.py`, `10-simple-patterns/code/9_4_human_in_the_loop.py`, `12-basic-examples/code/08_llm_metrics.py`
-
-</details>
-
-### 3. Open the Traces UI
-
-1. Open **[http://localhost:5000/](http://localhost:5000/)** in your browser.
-2. Click the **`crewai-masterclass`** experiment in the left sidebar.
-3. Switch to the **Traces** tab.
-4. Click any row (trace) to open the **Trace Tree**, **Timeline (Gantt)**, and **Inputs / Outputs** inspector.
-
-### 4. What's inside a trace & how to read it
-
-Each trace is a **tree of spans**—every span is one step in your program's run:
-
-| Span / Field | What it represents | What to check |
-|---|---|---|
-| **Root (`Flow` / `Crew.kickoff`)** | The entire run from start to finish | Total wall-clock time, final status (`OK` vs `ERROR`), overall inputs and final output |
-| **`Task` spans** | Each CrewAI `Task` executed | Order of execution, how prior task output (`context=[...]`) was injected into the next task |
-| **`Agent` spans** | One agent's work on a task | Which role ran, how many think/act iterations it took |
-| **`LLM` spans** | Every individual model call | Exact **system + user prompt** CrewAI built, raw model response, **latency**, and **token counts** (prompt / completion / total) |
-| **`Tool` spans** | Every tool invocation (`@tool`, `BaseTool`, or built-in delegation tools) | Exact **arguments** the agent chose to pass and the **result** returned back to the agent |
-| **Timeline / Gantt view** | Horizontal bars showing start and end times | Spot bottlenecks (slowest LLM call) and confirm parallel tasks (`4_3`, `9_3`, `4_4`) actually overlap |
-
-#### What to look for in specific patterns
-- **Flows & routing (`8_2`, `8_3`, `10_flow`):** Expand the root Flow span to see each `@start` / `@router` / `@listen` step and how many times a `"revise"` loop re-ran the writing Crew.
-- **Hierarchical crews (`3_4`, `7_1`, `07_hierarchical`):** Look for `"Delegate work to coworker"` tool spans under the manager agent—you can see how the manager broke down the brief and how many extra LLM calls coordination cost.
-- **Guardrails (`6_2`, `9_5`, `06_guardrail`):** You'll see multiple `LLM` spans inside the same `Task`—inspect the prompt of attempt #2 to see the exact guardrail feedback CrewAI injected.
-- **Parallel & async (`4_3`, `4_4`, `9_3`):** Switch to the **Timeline** view to see `async_execution=True` tasks running side by side and the final judge/summary task starting only after both finish.
-- **Memory (`7_2`):** Notice the extra hidden LLM/memory spans before and after each task where CrewAI extracts facts, saves them, and recalls them into Run 2's prompt.
-- **RAG (`03_chat_with_rag.py`):** Open the `product_catalog_search` **Tool** span to see the exact query sent to Qdrant and the retrieved product chunks, then compare them with the following **LLM** span to verify the answer is grounded in retrieved data.
+Open **[http://localhost:5000/](http://localhost:5000/)** → select **`crewai-masterclass`** → click **Traces** to inspect the span tree (`Flow` / `Crew` / `Task` / `Agent` / `LLM` / `Tool`), exact prompts, tool arguments, token counts, and Gantt timeline.
 
 ---
 
-## More in this repo
+## Standalone Tutorial & Roadmap
 
 | Where | What |
 |---|---|
-| [12-basic-examples/code/](12-basic-examples/md/basic-examples.md) | 10 quick single-file examples, including an **LLM metrics** script (tokens, timing, speed) |
-| [13-simple-crew-agent/code/](13-simple-crew-agent/md/simple-crew-agent.md) | A complete small project: an agent that researches a country and writes a Markdown fact sheet |
-| [crew-ai.md](crew-ai.md) | Installation notes and the topic checklist |
-| [11-rag-with-crewai/](11-rag-with-crewai/md/rag-building.md) | Build a RAG pipeline (Postgres + Qdrant + local Ollama), with scripts in [11-rag-with-crewai/code/](11-rag-with-crewai/code/) |
-| [tutorials/](tutorials/README.md) | Multi-agent CrewAI + MCP Question-Answering project (PostgreSQL, Websites, PDFs, MinIO, Elasticsearch) with its own MLflow experiment (`Tinitiate-MCP-PostgreSQL-MinIO-QA`) |
+| [tutorials/](tutorials/README.md) | Standalone 5-agent CrewAI + MCP Question-Answering project (PostgreSQL, Websites, PDFs, MinIO, Elasticsearch) with its own MLflow experiment (`Tinitiate-MCP-PostgreSQL-MinIO-QA`) |
+| [model-lifecycle/llm-model.md](model-lifecycle/llm-model.md) | Complete ML & Agentic Model Lifecycle roadmap (MLflow + CrewAI) |
+| [crew-ai.md](crew-ai.md) | Installation notes and topic checklist |

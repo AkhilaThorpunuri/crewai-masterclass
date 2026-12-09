@@ -3,4 +3,5 @@ psycopg2-binary
 qdrant-client
 requests
 crewai
+google-genai
 mlflow>=3.8.0

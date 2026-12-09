@@ -73,12 +73,12 @@ Learn the topics below in order. Each one builds on the previous one.
 * **Agent:** a team member with a **role** (job title), a **goal** (what it wants to achieve), and a **backstory** (personality and expertise).
 * **Task:** a piece of work with a **description**, an **expected output**, and the agent who does it.
 * **Crew:** the team. It runs tasks **one after another (sequential)** or with a **manager agent that delegates (hierarchical)**.
-* **LLM:** the model each agent uses for thinking (Ollama or Claude).
+* **LLM:** the model each agent uses for thinking (local Ollama or any cloud API: Gemini, Claude, OpenAI, Groq, OpenRouter, NVIDIA).
 
 ### Topic 3: Comparing models
-* Run the same crew with an Ollama model, then with Claude.
+* Run the same crew with a local **Ollama** model, then with a **Cloud LLM API** (Gemini, Claude, OpenAI, Groq, OpenRouter, or NVIDIA) — see [3.1 Local vs. Cloud Models](../02-comparing-models/md/2_1_local_vs_cloud_models.md).
 * Notice the differences in answer quality, how well instructions are followed, and how reliably tools are used.
-* Learn the trade-offs: cost vs. quality vs. privacy.
+* Learn the trade-offs: cost vs. quality vs. privacy — see [3.2 Cost vs. Quality vs. Privacy](../02-comparing-models/md/2_2_cost_quality_privacy.md).
 
 ### Topic 4: Tools
 * Tools let agents **do things**, not just talk: read files, search the web, or scrape a page.
@@ -109,7 +109,7 @@ Learn the topics below in order. Each one builds on the previous one.
 | Judging and evaluating outputs | Claude Sonnet 5.5 |
 
 ### First practice project
-Build a two-agent team: a **Researcher** collects facts about a topic, and a **Writer** turns them into a short summary. Build it with Ollama first, then switch it to Claude and compare the results.
+Build a two-agent team: a **Researcher** collects facts about a topic, and a **Writer** turns them into a short summary. Build it with Ollama first, then switch it to a cloud API (Gemini, Claude, OpenAI, Groq, OpenRouter, or NVIDIA) and compare the results.
 
 ---
 

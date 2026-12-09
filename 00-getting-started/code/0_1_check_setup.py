@@ -18,6 +18,11 @@ import time
 from importlib.metadata import version
 from pathlib import Path
 
+import logging
+import warnings
+warnings.filterwarnings("ignore")
+logging.getLogger("crewai.llms.base_llm").setLevel(logging.ERROR)
+
 os.environ.setdefault("CREWAI_DISABLE_TELEMETRY", "true")
 os.environ.setdefault("OTEL_SDK_DISABLED", "true")
 if isinstance(sys.stdout, io.TextIOWrapper):
@@ -44,25 +49,58 @@ except ImportError:
     check("crewai installed", False, "run: pip install crewai")
     sys.exit(1)
 
-# 3. settings.config exists at the repo root (two folders up from this file)
+# 3. settings.config (optional if you use env vars or local Ollama)
 SETTINGS = Path(__file__).resolve().parents[2] / "settings.config"
-if not check("settings.config found", SETTINGS.exists(), str(SETTINGS)):
-    sys.exit(1)
+check("settings.config found", SETTINGS.exists(), str(SETTINGS))
 
-# 4. Read KEY='value' lines into a dict
-cfg = dict(re.findall(r"^[ \t]*(\w+)[ \t]*=[ \t]*['\"]?(.*?)['\"]?[ \t]*$", SETTINGS.read_text(encoding="utf-8"), re.M))
-key = cfg.get("NVIDIA_API_KEY") or cfg.get("NVDIA_API_KEY")
-masked = f"{key[:6]}...{key[-4:]}" if key else "missing"  # never print a whole key
-if not check("NVIDIA key present", bool(key), masked):
-    sys.exit(1)
-
-# 5. Build the LLM exactly the way every course script does
-llm = LLM(
-    model=cfg.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-super-vl-120b-a12b"),
-    custom_openai=True,  # NVIDIA's API is OpenAI-compatible
-    base_url="https://integrate.api.nvidia.com/v1",
-    api_key=key,
+# 4. Detect ANY configured API key (OpenAI, Claude, Gemini, Groq, OpenRouter, NVIDIA) or local Ollama
+cfg = (
+    dict(re.findall(r"^[ \t]*(\w+)[ \t]*=[ \t]*['\"]?(.*?)['\"]?[ \t]*$", SETTINGS.read_text(encoding="utf-8"), re.M))
+    if SETTINGS.exists()
+    else {}
 )
+
+
+def _get_key(*names: str) -> str:
+    for n in names:
+        val = (cfg.get(n) or os.environ.get(n) or "").strip()
+        if val and "FAKE" not in val.upper() and "REPLACE" not in val.upper():
+            return val
+    return ""
+
+
+PROVIDERS = [
+    ("OpenAI", ("OPENAI_API_KEY",), "OPENAI_MODEL", "gpt-4o-mini", None),
+    ("Claude (Anthropic)", ("ANTHROPIC_API_KEY",), "CLAUDE_MODEL", "anthropic/claude-haiku-4-5", None),
+    ("Gemini", ("GEMINI_API_KEY", "GOOGLE_API_KEY"), "GEMINI_MODEL", "gemini/gemini-3.5-flash-lite", None),
+    ("Groq", ("GROQ_API_KEY",), "GROQ_MODEL", "llama-3.3-70b-versatile", "https://api.groq.com/openai/v1"),
+    ("OpenRouter", ("OPENROUTER_API_KEY",), "OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free", "https://openrouter.ai/api/v1"),
+    ("NVIDIA", ("NVIDIA_API_KEY", "NVDIA_API_KEY"), "NVIDIA_MODEL", "nvidia/nemotron-3.5-super-vl-120b-a12b", "https://integrate.api.nvidia.com/v1"),
+]
+
+provider_name, key, llm = None, "", None
+for name, key_vars, model_var, default_model, base_url in PROVIDERS:
+    found = _get_key(*key_vars)
+    if found:
+        provider_name, key = name, found
+        model = cfg.get(model_var) or os.environ.get(model_var) or default_model
+        if model_var == "GEMINI_MODEL" and not model.startswith("gemini/"):
+            model = f"gemini/{model}"
+        kwargs = {"model": model, "api_key": found}
+        if base_url:
+            kwargs.update({"custom_openai": True, "base_url": base_url})
+        llm = LLM(**kwargs)
+        break
+
+if llm is None:
+    # Fallback: local Ollama (no API key needed)
+    provider_name = "Ollama (local)"
+    ollama_url = cfg.get("OLLAMA_BASE_URL") or os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
+    ollama_model = cfg.get("OLLAMA_MODEL") or os.environ.get("OLLAMA_MODEL", "llama3.2:3b")
+    llm = LLM(model=f"ollama/{ollama_model}", base_url=ollama_url, context_window_size=131072)
+
+masked = f"{key[:6]}...{key[-4:]}" if key else "none (using local Ollama)"
+check("LLM provider", True, f"{provider_name}  [{masked}]")
 check("Model", True, llm.model)
 
 # 6. One real call, timed

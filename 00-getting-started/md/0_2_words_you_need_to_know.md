@@ -1,6 +1,6 @@
 # 0.2 Words You Need to Know
 
-[🏠 Home](../../README.md) · [⬅ 0.1 Setup & LLM Keys](0_1_setup_and_keys.md) · [1.1 LLM vs Agent ➡](../../01-agent-fundamentals/md/1_1_llm_vs_agent.md)
+[🏠 Home](../../README.md) · [⬅ 0.1 Setup & LLM Keys](0_1_setup_and_keys.md) · [1.1 LLM vs Agent ➡](../../01-crewai-foundations/md/1_2_llm_vs_agent.md)
 
 > **Module 0 · Getting Started** · 💻 Code: [0_2_glossary_in_code.py](../code/0_2_glossary_in_code.py)
 
@@ -94,4 +94,4 @@ Morning sips bring peace
 
 ---
 
-[🏠 Home](../../README.md) · [⬅ 0.1 Setup & LLM Keys](0_1_setup_and_keys.md) · [1.1 LLM vs Agent ➡](../../01-agent-fundamentals/md/1_1_llm_vs_agent.md)
+[🏠 Home](../../README.md) · [⬅ 0.1 Setup & LLM Keys](0_1_setup_and_keys.md) · [1.1 LLM vs Agent ➡](../../01-crewai-foundations/md/1_2_llm_vs_agent.md)

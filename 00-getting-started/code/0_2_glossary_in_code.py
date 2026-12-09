@@ -16,6 +16,11 @@ import re
 import sys
 from pathlib import Path
 
+import logging
+import warnings
+warnings.filterwarnings("ignore")
+logging.getLogger("crewai.llms.base_llm").setLevel(logging.ERROR)
+
 os.environ.setdefault("CREWAI_DISABLE_TELEMETRY", "true")
 os.environ.setdefault("OTEL_SDK_DISABLED", "true")
 if isinstance(sys.stdout, io.TextIOWrapper):
@@ -31,19 +36,42 @@ cfg = (
     if SETTINGS.exists()
     else {}
 )
-api_key = cfg.get("NVIDIA_API_KEY") or cfg.get("NVDIA_API_KEY") or os.environ.get("NVIDIA_API_KEY")
-if not api_key:
-    raise SystemExit(
-        f"Missing NVIDIA API key. Create {SETTINGS} with:\n"
-        "  NVIDIA_API_KEY='nvapi-your-key-here'\n"
-        "or set the NVIDIA_API_KEY environment variable."
-    )
-llm = LLM(
-    model=cfg.get("NVIDIA_MODEL", "nvidia/nemotron-3-super-120b-a12b"),
-    custom_openai=True,
-    base_url="https://integrate.api.nvidia.com/v1",
-    api_key=api_key,
-)
+
+
+def _build_llm() -> LLM:
+    """Use the first real API key found (OpenAI, Claude, Gemini, Groq, OpenRouter, NVIDIA), or fall back to local Ollama."""
+    def _key(*names: str) -> str:
+        for n in names:
+            v = (cfg.get(n) or os.environ.get(n) or "").strip()
+            if v and "FAKE" not in v.upper() and "REPLACE" not in v.upper():
+                return v
+        return ""
+
+    providers = [
+        (("OPENAI_API_KEY",), "OPENAI_MODEL", "gpt-4o-mini", None),
+        (("ANTHROPIC_API_KEY",), "CLAUDE_MODEL", "anthropic/claude-haiku-4-5", None),
+        (("GEMINI_API_KEY", "GOOGLE_API_KEY"), "GEMINI_MODEL", "gemini/gemini-3.5-flash-lite", None),
+        (("GROQ_API_KEY",), "GROQ_MODEL", "llama-3.3-70b-versatile", "https://api.groq.com/openai/v1"),
+        (("OPENROUTER_API_KEY",), "OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free", "https://openrouter.ai/api/v1"),
+        (("NVIDIA_API_KEY", "NVDIA_API_KEY"), "NVIDIA_MODEL", "nvidia/nemotron-3.5-super-vl-120b-a12b", "https://integrate.api.nvidia.com/v1"),
+    ]
+    for key_vars, model_var, default_model, base_url in providers:
+        api_key = _key(*key_vars)
+        if api_key:
+            model = cfg.get(model_var) or os.environ.get(model_var) or default_model
+            if model_var == "GEMINI_MODEL" and not model.startswith("gemini/"):
+                model = f"gemini/{model}"
+            kwargs = {"model": model, "api_key": api_key}
+            if base_url:
+                kwargs.update({"custom_openai": True, "base_url": base_url})
+            return LLM(**kwargs)
+
+    ollama_url = cfg.get("OLLAMA_BASE_URL") or os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
+    ollama_model = cfg.get("OLLAMA_MODEL") or os.environ.get("OLLAMA_MODEL", "llama3.2:3b")
+    return LLM(model=f"ollama/{ollama_model}", base_url=ollama_url, context_window_size=131072)
+
+
+llm = _build_llm()
 
 
 # [TOOL] something the agent can USE, not just think about.
